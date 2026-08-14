@@ -1,0 +1,14 @@
+# =========================================================================
+# Vibration Meter — Dependensi
+# =========================================================================
+# opencv-contrib-python sudah mencakup semua fungsi opencv-python + modul contrib (aruco)
+opencv-contrib-python>=4.8
+numpy>=1.24
+scipy>=1.10
+PyYAML>=6.0
+streamlit>=1.30
+plotly>=5.18
+matplotlib>=3.7
+pandas>=2.0
+streamlit-drawable-canvas>=0.9.3
+pytest>=7.0

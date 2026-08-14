@@ -1,0 +1,72 @@
+# =========================================================================
+# Vibration Meter — Konfigurasi Utama
+# Satuan: kecepatan getaran diukur dalam mm/s (RMS), sesuai ISO 10816
+# =========================================================================
+
+# Skala kalibrasi: berapa mm yang setara dengan 1 piksel pada bidang objek.
+#   - Kalibrasi manual: ukur objek dengan ukuran fisik diketahui (mis. baut,
+#     penggaris, sticker) dalam frame, lalu hitung: mm_per_px = panjang_mm / panjang_px
+#   - Contoh: 50 mm / 500 px = 0.1 mm/piksel
+# Jika tidak tahu, biarkan 1.0 (hasil output = "px/s") lalu lakukan kalibrasi.
+scale_mm_per_px: 1.0
+
+# FPS video. 0 = dideteksi otomatis dari sumber video.
+fps: 0
+
+# ROI (Region of Interest) dalam koordinat piksel [x, y, w, h].
+# null = dipilih manual di GUI.
+roi: null
+
+# ArUco marker untuk kompensasi goyangan kamera
+aruco:
+  # Aktifkan kompensasi kamera menggunakan ArUco marker
+  enabled: true
+  # Dictionary ArUco (4X4_50, 4X4_100, 4X4_250, 4X4_1000, 5X5_50, dst)
+  dictionary: 4X4_50
+  # ID marker yang digunakan (null = gunakan marker pertama yang terdeteksi)
+  marker_id: null
+  # Ukuran sisi marker dalam mm (untuk pose estimation, opsional)
+  marker_size_mm: 30.0
+
+bandpass:
+  # Batas frekuensi analisis getaran (Hz).
+  # Nyquist: fps kamera >= 2 x frekuensi maksimum yang bisa diukur.
+  # Kamera 30 fps hanya mampu mengukur hingga ~15 Hz.
+  low_hz: 1.0
+  high_hz: 15.0
+  # Order filter Butterworth
+  order: 4
+
+# Zona keparahan ISO 10816 (batas RMS velocity dalam mm/s).
+# Zona: A < t_A (baru/bagus) | B < t_B (cukup) | C < t_C (kurang baik) | D (tidak layak)
+iso_zones_mm_s:
+  A: 1.8
+  B: 4.5
+  C: 11.2
+
+tracker:
+  # Jumlah maksimum fitur yang dilacak (Shi-Tomasi)
+  max_features: 200
+  quality_level: 0.01
+  min_distance: 8
+  # Re-detect features setiap N frame untuk mencegah drift
+  redetect_interval: 30
+  # Window size untuk Lucas-Kanade optical flow
+  window_size: 21
+  # Maksimum level pyramid
+  max_level: 3
+
+processing:
+  # Savitzky-Golay derivative: jendela harus ganjil dan > polyorder
+  savgol_window: 15
+  savgol_polyorder: 3
+  # Panjang jendela (detik) untuk menghitung RMS velocity saat streaming real-time
+  rms_window_s: 1.0
+  # Panjang jendela analisis (detik) untuk spektrum saat streaming
+  spectrum_window_s: 4.0
+  # Interpolasi ulang ke resolusi waktu seragam (None = tanpa resampling)
+  resample_fps: null
+
+output:
+  save_csv: true
+  save_plot: true
